@@ -1,0 +1,285 @@
+{
+  "name": "Swim Ops – Ausfall melden",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Formular",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Name"
+            },
+            {
+              "fieldLabel": "Datum",
+              "fieldType": "date"
+            },
+            {
+              "fieldLabel": "Ort ",
+              "fieldType": "radio",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Becken A"
+                  },
+                  {
+                    "option": "BeckenB"
+                  },
+                  {
+                    "option": "Becken C"
+                  },
+                  {
+                    "option": "Becken D"
+                  },
+                  {
+                    "option": "Becken E"
+                  },
+                  {
+                    "option": "Becken F"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Kursgruppe",
+              "fieldType": "checkbox",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Bambini / Wasserfrösche"
+                  },
+                  {
+                    "option": "Familienschwimmen"
+                  },
+                  {
+                    "option": "Wassergewöhnung"
+                  },
+                  {
+                    "option": "Seepferdchen"
+                  },
+                  {
+                    "option": "Bronze"
+                  },
+                  {
+                    "option": "Silber"
+                  },
+                  {
+                    "option": "Gold"
+                  },
+                  {
+                    "option": "Erwachsenenschwimmen"
+                  },
+                  {
+                    "option": "Krauelschwimmen"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "ÜL/Assistent/other",
+              "fieldType": "checkbox",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "ÜL"
+                  },
+                  {
+                    "option": "Assistent"
+                  },
+                  {
+                    "option": "other"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        -160,
+        0
+      ],
+      "id": "0aec78a4-766b-4eba-9fe8-1d359f477fa9",
+      "name": "On form submission",
+      "webhookId": "4b6418f5-87b8-4d83-a24d-9687bfc32f5c"
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "value": "Wf17F23ZEkwzw1TM",
+          "mode": "list",
+          "cachedResultName": "Ausfallgruppen",
+          "cachedResultUrl": "/projects/53vUHHo202sEuCLQ/datatables/Wf17F23ZEkwzw1TM"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "MeldungsID": "={{ $execution.id }}",
+            "Name": "={{ $json.Name }}",
+            "Datum": "={{ $json.Datum }}",
+            "Ort": "={{ $json['Ort '] }}",
+            "Kursgruppe": "={{ $json.Kursgruppe }}",
+            "Rolle": "={{ $json['ÜL/Assistent/other'].join(\", \") }}",
+            "Status": "OFFEN"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "MeldungsID",
+              "displayName": "MeldungsID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Datum",
+              "displayName": "Datum",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Ort",
+              "displayName": "Ort",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Kursgruppe",
+              "displayName": "Kursgruppe",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Rolle",
+              "displayName": "Rolle",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Vertretung",
+              "displayName": "Vertretung",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        0
+      ],
+      "id": "a228ea20-bdd6-472a-9319-9be99fd7db51",
+      "name": "Insert row1"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "Kursgruppe",
+        "include": "allOtherFields",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        32,
+        0
+      ],
+      "id": "b2ab9d30-128b-49c5-8e35-194c658252f6",
+      "name": "Split Out"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Insert row1": {
+      "main": [
+        []
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Insert row1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "b3dd6b25-a6eb-420a-b293-6520684cc7ac",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "d23b027fa901837c04a2f16d4493aef9a85e1830dcff9d8cf3e62ab5e209382f"
+  },
+  "nodeGroups": [],
+  "id": "72tI4yW012lfcOLv",
+  "tags": []
+}
